@@ -27,8 +27,8 @@ export function CandleArtwork({ id, className = '', animateFlame = true }: Candl
   const sharedDefs = (
     <defs>
       <radialGradient id={`halo-${uid}`}>
-        <stop offset="0%" stopColor="#FFD978" stopOpacity="0.82" />
-        <stop offset="55%" stopColor="#F5A623" stopOpacity="0.22" />
+        <stop offset="0%" stopColor="#FFD978" stopOpacity="0.72" />
+        <stop offset="55%" stopColor="#F5A623" stopOpacity="0.18" />
         <stop offset="100%" stopColor="#FFD978" stopOpacity="0" />
       </radialGradient>
       <linearGradient id={`flame-${uid}`} x1="0" y1="0" x2="0" y2="1">
@@ -36,15 +36,15 @@ export function CandleArtwork({ id, className = '', animateFlame = true }: Candl
         <stop offset="100%" stopColor="#E67E17" />
       </linearGradient>
       <radialGradient id={`shadow-${uid}`}>
-        <stop offset="0%" stopColor="#321328" stopOpacity="0.22" />
-        <stop offset="100%" stopColor="#321328" stopOpacity="0" />
+        <stop offset="0%" stopColor="#18181B" stopOpacity="0.15" />
+        <stop offset="100%" stopColor="#18181B" stopOpacity="0" />
       </radialGradient>
     </defs>
   );
 
   if (id === 'lavender-calm' || id === 'rose-blush') {
     const isLavender = id === 'lavender-calm';
-    const bg = isLavender ? '#EFEAF8' : '#F9EBF1';
+    const bg = '#FAFAFA';
     const c1 = isLavender ? '#A68EE0' : '#E778AC';
     const c2 = isLavender ? '#CFC0F6' : '#F8BED8';
     const c3 = isLavender ? '#7B61BF' : '#BF417B';
@@ -73,7 +73,6 @@ export function CandleArtwork({ id, className = '', animateFlame = true }: Candl
         <rect width="240" height="200" fill={bg} />
         <ellipse cx="120" cy="176" rx="72" ry="12" fill={`url(#shadow-${uid})`} />
 
-        {/* Subtle botanical sprig accent */}
         <path
           d="M52 166 Q44 134 56 106"
           fill="none"
@@ -84,24 +83,21 @@ export function CandleArtwork({ id, className = '', animateFlame = true }: Candl
         <ellipse cx="48" cy="134" rx="4" ry="7" transform="rotate(-24 48 134)" fill={c1} opacity="0.4" />
         <ellipse cx="56" cy="118" rx="4" ry="7" transform="rotate(18 56 118)" fill={c1} opacity="0.4" />
 
-        {/* Candle jar body */}
         <path d="M74 82V156Q74 175 120 175T166 156V82z" fill={`url(#jar-${uid})`} />
         <ellipse cx="120" cy="82" rx="46" ry="11" fill={rim} />
         <ellipse cx="120" cy="83" rx="41" ry="8.5" fill="#FFFDF9" opacity="0.85" />
 
-        {/* Glass reflection */}
         <path d="M84 92V156" stroke={`url(#glass-${uid})`} strokeWidth="6" strokeLinecap="round" />
         <path d="M154 94V154" stroke="#FFFFFF" strokeWidth="2" strokeOpacity="0.22" strokeLinecap="round" />
 
-        {/* Woven paper apothecary label */}
-        <rect x="90" y="106" width="60" height="42" rx="4" fill="#FFFDF9" stroke={c3} strokeOpacity="0.18" />
+        <rect x="90" y="106" width="60" height="42" rx="4" fill="#FFFFFF" stroke={c3} strokeOpacity="0.2" />
         <line x1="98" y1="114" x2="142" y2="114" stroke={labelAccent} strokeOpacity="0.25" strokeWidth="1" />
         <text
           x="120"
           y="128"
           textAnchor="middle"
-          fontFamily="Cormorant Garamond, Georgia, serif"
-          fontSize="12.5"
+          fontFamily="DM Sans, sans-serif"
+          fontSize="10"
           fontWeight="700"
           fill={labelAccent}
         >
@@ -111,10 +107,10 @@ export function CandleArtwork({ id, className = '', animateFlame = true }: Candl
           x="120"
           y="139"
           textAnchor="middle"
-          fontFamily="Plus Jakarta Sans, sans-serif"
-          fontSize="6.5"
+          fontFamily="DM Sans, sans-serif"
+          fontSize="6"
           letterSpacing="1.2"
-          fill="#6B4A5F"
+          fill="#52525B"
         >
           {isLavender ? 'LAVENDER' : 'ROSE BLUSH'}
         </text>
@@ -126,7 +122,7 @@ export function CandleArtwork({ id, className = '', animateFlame = true }: Candl
 
   if (id === 'pink-bloom' || id === 'lilac-lotus') {
     const isPink = id === 'pink-bloom';
-    const bg = isPink ? '#EDF4E4' : '#E9F1FA';
+    const bg = '#FAFAFA';
     const p1 = isPink ? '#E574AA' : '#9B83DA';
     const p2 = isPink ? '#FAD1E3' : '#D9CEF9';
     const p3 = isPink ? '#C9487A' : '#7458BC';
@@ -150,10 +146,8 @@ export function CandleArtwork({ id, className = '', animateFlame = true }: Candl
         <rect width="240" height="200" fill={bg} />
         <ellipse cx="120" cy="176" rx="74" ry="12" fill={`url(#shadow-${uid})`} />
 
-        {/* Subtle ceramic saucer base */}
-        <ellipse cx="120" cy="164" rx="60" ry="11" fill="#FFFDF9" stroke="#321328" strokeOpacity="0.08" />
+        <ellipse cx="120" cy="164" rx="60" ry="11" fill="#FFFFFF" stroke="#18181B" strokeOpacity="0.08" />
 
-        {/* Layered wax petals */}
         <g transform="translate(20 48) scale(1 0.66)">
           {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
             <ellipse
@@ -194,17 +188,15 @@ export function CandleArtwork({ id, className = '', animateFlame = true }: Candl
             <stop offset="100%" stopColor="#E16818" />
           </linearGradient>
         </defs>
-        <rect width="240" height="200" fill="#EEF5E4" />
+        <rect width="240" height="200" fill="#FAFAFA" />
         <ellipse cx="120" cy="176" rx="68" ry="11" fill={`url(#shadow-${uid})`} />
 
-        {/* Sculpted mango silhouette */}
         <path
           d="M132 70C190 74 190 172 118 176C60 178 60 124 88 100Q110 70 132 70z"
           fill={`url(#mango-${uid})`}
         />
         <path d="M92 108Q78 134 94 156" fill="none" stroke="#FFF9D6" strokeWidth="4" strokeOpacity="0.45" strokeLinecap="round" />
 
-        {/* Mango leaf */}
         <path d="M136 74q22-32 50-14q-22 30-50 14z" fill="#5B8F22" />
         <path d="M138 73q22-14 43-12" fill="none" stroke="#A6D46A" strokeWidth="1.2" opacity="0.6" />
 
@@ -239,7 +231,7 @@ export function CandleArtwork({ id, className = '', animateFlame = true }: Candl
             <stop offset="100%" stopColor="#CF5B0A" />
           </radialGradient>
         </defs>
-        <rect width="240" height="200" fill="#FAF0DF" />
+        <rect width="240" height="200" fill="#FAFAFA" />
         <ellipse cx="120" cy="176" rx="64" ry="11" fill={`url(#shadow-${uid})`} />
 
         <circle cx="120" cy="126" r="50" fill={`url(#orange-${uid})`} />
@@ -255,7 +247,7 @@ export function CandleArtwork({ id, className = '', animateFlame = true }: Candl
   }
 
   const isBoy = id === 'little-boy';
-  const bg = isBoy ? '#E8F2FB' : '#F9EBF1';
+  const bg = '#FAFAFA';
   const coat1 = isBoy ? '#8CC0F2' : '#F7B2D1';
   const coat2 = isBoy ? '#4F95DD' : '#E879AE';
   const coat3 = isBoy ? '#2A6CB0' : '#C4447F';

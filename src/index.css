@@ -3,8 +3,7 @@
 
 @layer base {
   :root {
-    --font-display: "Cormorant Garamond", Georgia, serif;
-    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-bn: "Hind Siliguri", sans-serif;
   }
 
@@ -16,26 +15,25 @@
   }
 
   body {
-    background-color: #fbf8f6;
-    color: #321328;
+    background-color: #ffffff;
+    color: #18181b;
     transition: background-color 200ms ease, color 200ms ease;
   }
 
   .dark body {
-    background-color: #190d16;
-    color: #f9eaf2;
+    background-color: #121214;
+    color: #f4f4f5;
   }
 
   h1,
   h2,
-  h3,
-  .font-display {
-    font-family: var(--font-display);
+  h3 {
+    font-family: var(--font-sans);
     text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 2px solid #d98a2b;
+    outline: 2px solid #8e295e;
     outline-offset: 2px;
   }
 }

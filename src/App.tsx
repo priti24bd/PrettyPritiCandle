@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Menu, Moon, ShoppingBag, Sun, X } from 'lucide-react';
-import { BRAND_CONTACT, CandleProduct } from './data/candles';
+import { BRAND_CONTACT, CandleProduct, CurrencyDisplay } from './data/candles';
 import { ProductModal } from './components/ProductModal';
 import { InquiryDrawer, InquiryItem } from './components/InquiryDrawer';
 import { HomePage, PageId } from './pages/HomePage';
@@ -27,14 +27,12 @@ function readPageFromHash(): PageId {
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>(readPageFromHash);
+  const [currencyMode, setCurrencyMode] = useState<CurrencyDisplay>('both');
   const [selectedCandle, setSelectedCandle] = useState<CandleProduct | null>(null);
   const [inquiryItems, setInquiryItems] = useState<InquiryItem[]>([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
-  });
+  const [isDark, setIsDark] = useState<boolean>(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -100,9 +98,9 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FBF8F6] text-[#321328] dark:bg-[#190D16] dark:text-[#F9EAF2]">
-      {/* Top Navigation Bar: Strict 3-Zone Contract */}
-      <header className="border-b border-[#321328]/10 bg-[#FBF8F6]/95 backdrop-blur-sm dark:border-[#F9EAF2]/10 dark:bg-[#190D16]/95">
+    <div className="flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-[#121214] dark:text-zinc-100">
+      {/* Top Navigation Bar: Clean 3-Zone Contract */}
+      <header className="border-b border-zinc-200 bg-white/95 backdrop-blur-sm dark:border-zinc-800 dark:bg-[#121214]/95">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-4">
           {/* Zone 1: Company Logo & Single-line Wordmark */}
           <a
@@ -117,9 +115,9 @@ export default function App() {
               src="/assets/aistudio/Primary_logo_2x_f72323db.png"
               alt="Pretty Priti Candles logo"
               referrerPolicy="no-referrer"
-              className="h-10 w-10 rounded-lg object-cover ring-1 ring-[#321328]/10 dark:ring-[#F9EAF2]/15"
+              className="h-10 w-10 rounded-lg object-cover ring-1 ring-zinc-200 dark:ring-zinc-800"
             />
-            <span className="font-display text-2xl font-bold tracking-tight text-[#9A2E66] dark:text-[#EE8BC0]">
+            <span className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
               {BRAND_CONTACT.brandName}
             </span>
           </a>
@@ -127,7 +125,7 @@ export default function App() {
           {/* Zone 2: 5 Concise Single-Line Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-7 text-sm font-medium text-[#5E3A51] md:flex dark:text-[#DFC5D4]"
+            className="hidden items-center gap-7 text-sm font-medium text-zinc-600 md:flex dark:text-zinc-400"
           >
             {NAV_ITEMS.map((item) => {
               const isCurrent = activePage === item.id;
@@ -142,8 +140,8 @@ export default function App() {
                   }}
                   className={`whitespace-nowrap shrink-0 pb-0.5 transition ${
                     isCurrent
-                      ? 'border-b-2 border-[#9A2E66] font-semibold text-[#9A2E66] dark:border-[#EE8BC0] dark:text-[#EE8BC0]'
-                      : 'underline-offset-4 hover:text-[#321328] hover:underline dark:hover:text-white'
+                      ? 'border-b-2 border-zinc-900 font-semibold text-zinc-900 dark:border-zinc-100 dark:text-zinc-100'
+                      : 'underline-offset-4 hover:text-zinc-900 hover:underline dark:hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -157,7 +155,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsDrawerOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#9A2E66] px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 text-white transition hover:bg-[#812354] dark:bg-[#EE8BC0] dark:text-[#190D16] dark:hover:bg-[#F5A6D0]"
+              className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
             >
               <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="tabular-nums">
@@ -169,7 +167,7 @@ export default function App() {
               onClick={() => setIsMobileMenuOpen((open) => !open)}
               aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isMobileMenuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#321328]/15 text-[#321328] md:hidden dark:border-[#F9EAF2]/15 dark:text-[#F9EAF2]"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 text-zinc-900 md:hidden dark:border-zinc-700 dark:text-zinc-100"
             >
               {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -180,7 +178,7 @@ export default function App() {
         {isMobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="flex flex-col gap-1 border-t border-[#321328]/10 px-6 py-3 text-sm font-medium md:hidden dark:border-[#F9EAF2]/10"
+            className="flex flex-col gap-1 border-t border-zinc-200 px-6 py-3 text-sm font-medium md:hidden dark:border-zinc-800"
           >
             {NAV_ITEMS.map((item) => {
               const isCurrent = activePage === item.id;
@@ -195,8 +193,8 @@ export default function App() {
                   }}
                   className={`rounded-md py-2.5 ${
                     isCurrent
-                      ? 'font-semibold text-[#9A2E66] dark:text-[#EE8BC0]'
-                      : 'text-[#5E3A51] hover:text-[#9A2E66] dark:text-[#DFC5D4] dark:hover:text-[#EE8BC0]'
+                      ? 'font-semibold text-zinc-900 dark:text-zinc-100'
+                      : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                   }`}
                 >
                   {item.label}
@@ -211,6 +209,8 @@ export default function App() {
       <main className="flex-1">
         {activePage === 'home' && (
           <HomePage
+            currencyMode={currencyMode}
+            onCurrencyChange={setCurrencyMode}
             onNavigate={navigateTo}
             onSelectCandle={setSelectedCandle}
             onAddToInquiry={handleAddToInquiry}
@@ -218,6 +218,8 @@ export default function App() {
         )}
         {activePage === 'collection' && (
           <CollectionPage
+            currencyMode={currencyMode}
+            onCurrencyChange={setCurrencyMode}
             onSelectCandle={setSelectedCandle}
             onAddToInquiry={handleAddToInquiry}
           />
@@ -227,21 +229,21 @@ export default function App() {
         {activePage === 'contact' && <ContactPage inquiryItems={inquiryItems} />}
       </main>
 
-      {/* Quiet Editorial Footer with Theme Switch */}
-      <footer className="border-t border-[#321328]/10 bg-[#FBF8F6] py-10 dark:border-[#F9EAF2]/10 dark:bg-[#190D16]">
+      {/* Clean White Minimalist Footer */}
+      <footer className="border-t border-zinc-200 bg-white py-10 dark:border-zinc-800 dark:bg-[#121214]">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center">
           <div className="flex items-center gap-4">
             <img
               src="/assets/aistudio/Primary_logo_2x_f72323db.png"
               alt="Pretty Priti Candles logo"
               referrerPolicy="no-referrer"
-              className="h-14 w-14 rounded-xl object-cover ring-1 ring-[#321328]/10 dark:ring-[#F9EAF2]/15"
+              className="h-14 w-14 rounded-xl object-cover ring-1 ring-zinc-200 dark:ring-zinc-800"
             />
             <div>
-              <p className="font-display text-xl font-semibold text-[#9A2E66] dark:text-[#EE8BC0]">
+              <p className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
                 {BRAND_CONTACT.fullName}
               </p>
-              <p className="mt-1 text-xs text-[#7A536C] dark:text-[#CFA8BF]">
+              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                 Handmade in {BRAND_CONTACT.origin} <span aria-hidden="true">·</span>{' '}
                 {BRAND_CONTACT.email} <span aria-hidden="true">·</span>{' '}
                 {BRAND_CONTACT.whatsappIntl}
@@ -249,7 +251,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#5E3A51] dark:text-[#DFC5D4]">
+          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
@@ -260,8 +262,8 @@ export default function App() {
                 }}
                 className={
                   activePage === item.id
-                    ? 'font-semibold text-[#9A2E66] underline underline-offset-4 dark:text-[#EE8BC0]'
-                    : 'hover:underline'
+                    ? 'font-semibold text-zinc-900 underline underline-offset-4 dark:text-zinc-100'
+                    : 'hover:text-zinc-900 hover:underline dark:hover:text-zinc-100'
                 }
               >
                 {item.label}
@@ -271,7 +273,7 @@ export default function App() {
               type="button"
               onClick={() => setIsDark((prev) => !prev)}
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#321328]/15 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-[#321328] transition hover:bg-[#F0E6EB] dark:border-[#F9EAF2]/15 dark:text-[#F9EAF2] dark:hover:bg-[#2A1525]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-zinc-900 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
             >
               {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
               <span>{isDark ? 'Light mode' : 'Dark mode'}</span>
@@ -283,6 +285,7 @@ export default function App() {
       {/* Modals & Drawers */}
       <ProductModal
         candle={selectedCandle}
+        currencyMode={currencyMode}
         onClose={() => setSelectedCandle(null)}
         onAddToInquiry={handleAddToInquiry}
       />
@@ -290,6 +293,7 @@ export default function App() {
       <InquiryDrawer
         isOpen={isDrawerOpen}
         items={inquiryItems}
+        currencyMode={currencyMode}
         onClose={() => setIsDrawerOpen(false)}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}

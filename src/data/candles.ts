@@ -1,5 +1,6 @@
 export type CandleCategory = 'Jar' | 'Flower' | 'Fruit' | 'Character';
 export type DevelopmentStatus = 'Testing now' | 'Planned';
+export type CurrencyDisplay = 'both' | 'bdt' | 'usd';
 
 export interface CandleProduct {
   id: string;
@@ -7,14 +8,14 @@ export interface CandleProduct {
   category: CandleCategory;
   categoryLabel: string;
   status: DevelopmentStatus;
+  priceBdt: number;
+  priceUsd: number;
   shortDescription: string;
   fullDescription: string;
   scentNotes: string;
   waxType: string;
   burnEstimate: string;
   idealFor: string;
-  backdropTint: string;
-  darkBackdropTint: string;
 }
 
 export const BRAND_CONTACT = {
@@ -36,6 +37,8 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     category: 'Jar',
     categoryLabel: 'Jar Candle',
     status: 'Testing now',
+    priceBdt: 850,
+    priceUsd: 8.0,
     shortDescription: 'Soy wax jar candle with calming lavender scent.',
     fullDescription:
       'Our flagship hand-poured soy wax jar candle currently in studio burn testing. Formulated for an even wax pool and a tranquil herbal lavender aroma suited to evening wind-downs.',
@@ -43,8 +46,6 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     waxType: '100% Natural Soy Wax',
     burnEstimate: '32–36 hours',
     idealFor: 'Bedside tables, quiet evenings, housewarming gifts',
-    backdropTint: '#EFEAF8',
-    darkBackdropTint: '#261D35',
   },
   {
     id: 'rose-blush',
@@ -52,6 +53,8 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     category: 'Jar',
     categoryLabel: 'Jar Candle',
     status: 'Planned',
+    priceBdt: 900,
+    priceUsd: 8.5,
     shortDescription: 'A soft rose jar candle crafted for gifting.',
     fullDescription:
       'A gentle botanical rose blend housed in a minimalist tinted vessel with our signature woven-paper Pretty Priti label. Designed for celebrations, festive hampers, and thoughtful keepsakes.',
@@ -59,8 +62,6 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     waxType: '100% Natural Soy Wax',
     burnEstimate: '32–36 hours',
     idealFor: 'Gifting, anniversary tables, vanity accents',
-    backdropTint: '#F8EBF1',
-    darkBackdropTint: '#341B29',
   },
   {
     id: 'pink-bloom',
@@ -68,6 +69,8 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     category: 'Flower',
     categoryLabel: 'Flower Candle',
     status: 'Planned',
+    priceBdt: 650,
+    priceUsd: 6.0,
     shortDescription: 'An open blossom candle for tables and gifts.',
     fullDescription:
       'A sculpted multi-petal flower candle with layered blush gradients and a golden pollen heart. Designed to anchor dining centrepieces or arrive nestled inside bespoke gift boxes.',
@@ -75,8 +78,6 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     waxType: 'Botanical Soy-Beeswax Pillar Blend',
     burnEstimate: '12–16 hours',
     idealFor: 'Centrepieces, wedding favours, gift hampers',
-    backdropTint: '#EDF4E4',
-    darkBackdropTint: '#202B1C',
   },
   {
     id: 'lilac-lotus',
@@ -84,6 +85,8 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     category: 'Flower',
     categoryLabel: 'Flower Candle',
     status: 'Planned',
+    priceBdt: 650,
+    priceUsd: 6.0,
     shortDescription: 'A sculpted lotus silhouette in gentle lilac.',
     fullDescription:
       'Inspired by serene water lilies, Lilac Lotus pairs delicate pastel petals with a warm luminous centre. Crafted to hold crisp petal detail before and during a slow tabletop burn.',
@@ -91,8 +94,6 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     waxType: 'Botanical Soy-Beeswax Pillar Blend',
     burnEstimate: '12–16 hours',
     idealFor: 'Meditation corners, festive décor, serene gifts',
-    backdropTint: '#E9F1FA',
-    darkBackdropTint: '#1B2635',
   },
   {
     id: 'sunny-mango',
@@ -100,6 +101,8 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     category: 'Fruit',
     categoryLabel: 'Fruit Candle',
     status: 'Planned',
+    priceBdt: 600,
+    priceUsd: 5.5,
     shortDescription: 'A bright mango sculpture celebrating summer.',
     fullDescription:
       'Paying tribute to Bangladeshi summer orchards, Sunny Mango captures the warm golden-amber curve of ripe mango complete with a hand-tinted leaf detail.',
@@ -107,8 +110,6 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     waxType: 'Sculptural Soy-Beeswax Blend',
     burnEstimate: '14–18 hours',
     idealFor: 'Kitchen counters, summer gatherings, playful gifts',
-    backdropTint: '#EEF5E4',
-    darkBackdropTint: '#212C1B',
   },
   {
     id: 'orange-glow',
@@ -116,6 +117,8 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     category: 'Fruit',
     categoryLabel: 'Fruit Candle',
     status: 'Planned',
+    priceBdt: 600,
+    priceUsd: 5.5,
     shortDescription: 'A cheerful textured mandarin-orange orb.',
     fullDescription:
       'Finely stippled peel texture and a fresh citrus silhouette bring instant warmth to side tables and sunrooms. Poured with natural mineral pigments in warm tangerine hues.',
@@ -123,8 +126,6 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     waxType: 'Sculptural Soy-Beeswax Blend',
     burnEstimate: '14–18 hours',
     idealFor: 'Breakfast nooks, sunny gifts, seasonal hampers',
-    backdropTint: '#FAF0DF',
-    darkBackdropTint: '#312316',
   },
   {
     id: 'little-boy',
@@ -132,6 +133,8 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     category: 'Character',
     categoryLabel: 'Character Candle',
     status: 'Planned',
+    priceBdt: 750,
+    priceUsd: 7.0,
     shortDescription: 'Our original boy character design for display.',
     fullDescription:
       'An original Pretty Priti sculpted character piece dressed in soft sky-blue tones. Designed primarily as a keepsake shelf ornament or celebratory milestone gift.',
@@ -139,8 +142,6 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     waxType: 'Sculptural Soy-Beeswax Blend',
     burnEstimate: '10–14 hours',
     idealFor: 'Nursery shelves, birthday keepsakes, gift sets',
-    backdropTint: '#E8F2FB',
-    darkBackdropTint: '#1B2735',
   },
   {
     id: 'little-girl',
@@ -148,6 +149,8 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     category: 'Character',
     categoryLabel: 'Character Candle',
     status: 'Planned',
+    priceBdt: 750,
+    priceUsd: 7.0,
     shortDescription: 'Our original girl character design for display.',
     fullDescription:
       'Paired with Little Boy, this original sculpted keepsake features soft rose tones and gentle handcrafted details—made to brighten bookshelves and special gift boxes.',
@@ -155,8 +158,6 @@ export const CANDLE_CATALOG: CandleProduct[] = [
     waxType: 'Sculptural Soy-Beeswax Blend',
     burnEstimate: '10–14 hours',
     idealFor: 'Keepsake shelves, celebratory gifts, paired sets',
-    backdropTint: '#F9EBF1',
-    darkBackdropTint: '#321B28',
   },
 ];
 
@@ -173,8 +174,8 @@ export const STUDIO_PILLARS = [
   },
   {
     index: '03',
-    title: 'Four Signature Series',
-    detail: 'Minimalist jars, sculpted florals, summer fruits, and characters.',
+    title: 'BDT & USD Pricing',
+    detail: 'Transparent local pricing in Taka alongside export rates in USD.',
   },
   {
     index: '04',
@@ -200,6 +201,24 @@ export const CARE_STEPS = [
     body: 'Flower, fruit, and character candles are freestanding wax sculptures. Always place them on a flat ceramic or stone coaster before lighting to catch natural drips.',
   },
 ] as const;
+
+export function formatBdt(amount: number): string {
+  return `৳${amount.toLocaleString('en-US')}`;
+}
+
+export function formatUsd(amount: number): string {
+  return `$${amount.toFixed(2)}`;
+}
+
+export function formatCandlePrice(
+  priceBdt: number,
+  priceUsd: number,
+  mode: CurrencyDisplay = 'both'
+): string {
+  if (mode === 'bdt') return formatBdt(priceBdt);
+  if (mode === 'usd') return formatUsd(priceUsd);
+  return `${formatBdt(priceBdt)} · ${formatUsd(priceUsd)}`;
+}
 
 export function buildWhatsAppLink(message: string): string {
   return `${BRAND_CONTACT.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
