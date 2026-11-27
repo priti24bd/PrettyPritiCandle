@@ -104,16 +104,24 @@ export default function App() {
       {/* Top Navigation Bar: Strict 3-Zone Contract */}
       <header className="border-b border-[#321328]/10 bg-[#FBF8F6]/95 backdrop-blur-sm dark:border-[#F9EAF2]/10 dark:bg-[#190D16]/95">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-4">
-          {/* Zone 1: Single-line Wordmark */}
+          {/* Zone 1: Company Logo & Single-line Wordmark */}
           <a
             href="#home"
             onClick={(e) => {
               e.preventDefault();
               navigateTo('home');
             }}
-            className="font-display text-2xl font-bold tracking-tight whitespace-nowrap shrink-0 text-[#9A2E66] dark:text-[#EE8BC0]"
+            className="inline-flex items-center gap-3 whitespace-nowrap shrink-0"
           >
-            {BRAND_CONTACT.brandName}
+            <img
+              src="/assets/aistudio/Primary_logo_2x_f72323db.png"
+              alt="Pretty Priti Candles logo"
+              referrerPolicy="no-referrer"
+              className="h-10 w-10 rounded-lg object-cover ring-1 ring-[#321328]/10 dark:ring-[#F9EAF2]/15"
+            />
+            <span className="font-display text-2xl font-bold tracking-tight text-[#9A2E66] dark:text-[#EE8BC0]">
+              {BRAND_CONTACT.brandName}
+            </span>
           </a>
 
           {/* Zone 2: 5 Concise Single-Line Navigation Links */}
@@ -222,15 +230,23 @@ export default function App() {
       {/* Quiet Editorial Footer with Theme Switch */}
       <footer className="border-t border-[#321328]/10 bg-[#FBF8F6] py-10 dark:border-[#F9EAF2]/10 dark:bg-[#190D16]">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center">
-          <div>
-            <p className="font-display text-xl font-semibold text-[#9A2E66] dark:text-[#EE8BC0]">
-              {BRAND_CONTACT.fullName}
-            </p>
-            <p className="mt-1 text-xs text-[#7A536C] dark:text-[#CFA8BF]">
-              Handmade in {BRAND_CONTACT.origin} <span aria-hidden="true">·</span>{' '}
-              {BRAND_CONTACT.email} <span aria-hidden="true">·</span>{' '}
-              {BRAND_CONTACT.whatsappIntl}
-            </p>
+          <div className="flex items-center gap-4">
+            <img
+              src="/assets/aistudio/Primary_logo_2x_f72323db.png"
+              alt="Pretty Priti Candles logo"
+              referrerPolicy="no-referrer"
+              className="h-14 w-14 rounded-xl object-cover ring-1 ring-[#321328]/10 dark:ring-[#F9EAF2]/15"
+            />
+            <div>
+              <p className="font-display text-xl font-semibold text-[#9A2E66] dark:text-[#EE8BC0]">
+                {BRAND_CONTACT.fullName}
+              </p>
+              <p className="mt-1 text-xs text-[#7A536C] dark:text-[#CFA8BF]">
+                Handmade in {BRAND_CONTACT.origin} <span aria-hidden="true">·</span>{' '}
+                {BRAND_CONTACT.email} <span aria-hidden="true">·</span>{' '}
+                {BRAND_CONTACT.whatsappIntl}
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#5E3A51] dark:text-[#DFC5D4]">
