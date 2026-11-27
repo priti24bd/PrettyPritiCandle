@@ -1,0 +1,6 @@
+{
+  "name": "Pretty Priti Candles",
+  "description": "Handmade soy wax jar, botanical flower, fruit, and sculpted character candles crafted in Bangladesh for thoughtful gifting and worldwide export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-bn: "Hind Siliguri", sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #fbf8f6;
+    color: #321328;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark body {
+    background-color: #190d16;
+    color: #f9eaf2;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d98a2b;
+    outline-offset: 2px;
+  }
+}
+
+.font-bn {
+  font-family: var(--font-bn);
+}
+
+@keyframes gentle-flicker {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(1.03, 1.06) translateY(-1px);
+    opacity: 1;
+  }
+}
+
+.flame-flicker {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: gentle-flicker 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flame-flicker {
+    animation: none;
+  }
+}
